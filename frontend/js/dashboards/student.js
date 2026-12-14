@@ -18,6 +18,17 @@ if (user) {
   initTabs();
   loadDashboard();
   loadNotificationsAndMessages();
+
+  setInterval(() => {
+    if (!document.hidden) {
+      loadDashboard();
+      loadNotificationsAndMessages();
+    }
+  }, 15000);
+  window.addEventListener('focus', () => {
+    loadDashboard();
+    loadNotificationsAndMessages();
+  });
 }
 
 function initTabs() {
@@ -32,12 +43,18 @@ function initTabs() {
   });
 }
 
+let quizChartInstance = null;
+
 async function loadDashboard() {
   try {
     const [dash, recData] = await Promise.all([
       apiRequest('/progress/dashboard'),
       apiRequest('/concepts/recommendations')
     ]);
+
+    if (dash.streak_count !== undefined) {
+      document.getElementById('streak-count').textContent = dash.streak_count;
+    }
 
     // Recent Progress
     const recentEl = document.getElementById('recent-list');
@@ -59,7 +76,10 @@ async function loadDashboard() {
     const ctx = document.getElementById('quiz-chart');
     if (window.Chart && dash.quizHistory.length > 0) {
       const reversed = [...dash.quizHistory].reverse();
-      new window.Chart(ctx, {
+      if (quizChartInstance) {
+        quizChartInstance.destroy();
+      }
+      quizChartInstance = new window.Chart(ctx, {
         type: 'line',
         data: {
           labels: reversed.map(q => q.concept_title.slice(0, 16)),

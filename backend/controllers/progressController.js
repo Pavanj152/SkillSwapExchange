@@ -57,7 +57,24 @@ export async function syncConceptProgress(req, res, next) {
       ]
     );
 
-    res.json({ progress: rows[0] });
+    const streakRes = await query(
+      `UPDATE users
+       SET streak_count = CASE
+             WHEN last_active_date = CURRENT_DATE THEN GREATEST(streak_count, 1)
+             WHEN last_active_date = CURRENT_DATE - INTERVAL '1 day' THEN streak_count + 1
+             ELSE 1
+           END,
+           last_active_date = CURRENT_DATE,
+           updated_at = NOW()
+       WHERE id = $1
+       RETURNING streak_count`,
+      [req.user.id]
+    );
+
+    res.json({
+      progress: rows[0],
+      streak_count: streakRes.rows[0]?.streak_count ?? 1
+    });
   } catch (err) {
     next(err);
   }
@@ -67,7 +84,8 @@ export async function getStudentDashboard(req, res, next) {
   try {
     const userId = req.user.id;
 
-    const [recentRes, bookmarksRes, quizStatsRes, achievementsRes, certsRes, skillTrackRes] = await Promise.all([
+    const [userRes, recentRes, bookmarksRes, quizStatsRes, achievementsRes, certsRes, skillTrackRes] = await Promise.all([
+      query('SELECT streak_count, last_active_date FROM users WHERE id = $1', [userId]),
       query(
         `SELECT lp.*, c.title, c.slug, c.difficulty, s.name AS skill_name, cat.name AS category_name
          FROM learning_progress lp
@@ -125,6 +143,8 @@ export async function getStudentDashboard(req, res, next) {
     ]);
 
     res.json({
+      streak_count: userRes.rows[0]?.streak_count ?? 0,
+      last_active_date: userRes.rows[0]?.last_active_date ?? null,
       recentProgress: recentRes.rows,
       bookmarks: bookmarksRes.rows,
       quizHistory: quizStatsRes.rows,

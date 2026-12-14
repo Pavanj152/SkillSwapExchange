@@ -59,6 +59,11 @@ if (user) {
     loadTeacherConversations();
     builderQuestions = [createEmptyQuestion()];
     renderQuizBuilder();
+
+    setInterval(() => {
+      if (!document.hidden) loadTeacherAnalytics();
+    }, 10000);
+    window.addEventListener('focus', loadTeacherAnalytics);
   } else {
     badge.className = 'badge badge-warning';
     badge.textContent = 'Verification Pending / Required';

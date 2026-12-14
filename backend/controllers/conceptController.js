@@ -197,7 +197,11 @@ export async function getConceptBySlug(req, res, next) {
         throw new AppError('This concept is not published yet.', 403);
       }
     } else {
-      await query('UPDATE concepts SET views_count = views_count + 1 WHERE id = $1', [concept.id]);
+      const viewRes = await query(
+        'UPDATE concepts SET views_count = views_count + 1 WHERE id = $1 RETURNING views_count',
+        [concept.id]
+      );
+      if (viewRes.rows[0]) concept.views_count = viewRes.rows[0].views_count;
     }
 
     const [videoRes, writtenRes, quizRes, relatedRes] = await Promise.all([

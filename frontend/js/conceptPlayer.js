@@ -86,7 +86,7 @@ async function loadConcept() {
     document.getElementById('c-difficulty').textContent = currentConcept.difficulty;
     document.getElementById('c-title').textContent = currentConcept.title;
     document.getElementById('c-summary').textContent = currentConcept.summary || '';
-    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">✅ Verified Teacher</span>' : ''} · ⭐ ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews)`;
+    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">✅ Verified Teacher</span>' : ''} · ⭐ ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews) · ${currentConcept.views_count || 0} views`;
 
     const quizBtn = document.getElementById('btn-take-quiz');
     if (data.quiz && data.quiz.is_published) {
