@@ -1,7 +1,8 @@
 import { initNavbar, requirePageAuth } from '../auth.js';
-import { apiRequest, showToast, escapeHtml } from '../api.js';
+import { apiRequest, showToast, escapeHtml, refreshIcons } from '../api.js';
 
 await initNavbar({ basePrefix: '../', active: 'admin' });
+refreshIcons();
 const user = await requirePageAuth(['admin'], '../');
 
 if (user) {
@@ -35,11 +36,12 @@ async function loadAllAdminData() {
 async function loadStats() {
   const { stats } = await apiRequest('/admin/stats');
   document.getElementById('admin-stats').innerHTML = `
-    <div class="card"><div class="text-muted text-sm">Total Users</div><h2>${stats.totalUsers}</h2></div>
-    <div class="card"><div class="text-muted text-sm">Verified Teachers</div><h2>${stats.verifiedTeachers}</h2></div>
-    <div class="card"><div class="text-muted text-sm">Published Concepts</div><h2>${stats.publishedConcepts} / ${stats.totalConcepts}</h2></div>
-    <div class="card"><div class="text-muted text-sm">Pending Apps / Reports</div><h2>${stats.pendingApplications} / ${stats.openReports}</h2></div>
+    <div class="card kpi-card"><div class="kpi-label"><i data-lucide="users"></i><span>Total Users</span></div><div class="kpi-value">${stats.totalUsers}</div></div>
+    <div class="card kpi-card"><div class="kpi-label"><i data-lucide="shield-check"></i><span>Verified Teachers</span></div><div class="kpi-value">${stats.verifiedTeachers}</div></div>
+    <div class="card kpi-card"><div class="kpi-label"><i data-lucide="book-open"></i><span>Published Concepts</span></div><div class="kpi-value">${stats.publishedConcepts} / ${stats.totalConcepts}</div></div>
+    <div class="card kpi-card"><div class="kpi-label"><i data-lucide="alert-circle"></i><span>Pending Apps / Reports</span></div><div class="kpi-value">${stats.pendingApplications} / ${stats.openReports}</div></div>
   `;
+  refreshIcons();
 }
 
 async function loadApplications() {

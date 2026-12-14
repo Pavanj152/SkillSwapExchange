@@ -6,9 +6,10 @@
   <title>Login &amp; Register — SkillSwap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <div id="navbar-root"></div>
@@ -18,19 +19,19 @@
 
     <div class="card">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="login">Login</button>
-        <button class="tab-btn" data-tab="student-reg">Register as Student</button>
-        <button class="tab-btn" data-tab="teacher-reg">Register as Teacher</button>
+        <button class="tab-btn active" data-tab="login"><i data-lucide="log-in"></i><span>Login</span></button>
+        <button class="tab-btn" data-tab="student-reg"><i data-lucide="graduation-cap"></i><span>Register as Student</span></button>
+        <button class="tab-btn" data-tab="teacher-reg"><i data-lucide="award"></i><span>Register as Teacher</span></button>
       </div>
 
       <!-- 1. Login Form -->
       <form id="form-login">
         <div class="form-group">
-          <label for="login-email">Email</label>
+          <label for="login-email"><i data-lucide="mail"></i><span>Email</span></label>
           <input id="login-email" type="email" class="form-control" required placeholder="student@skillswap.edu" />
         </div>
         <div class="form-group">
-          <label for="login-password">Password</label>
+          <label for="login-password"><i data-lucide="lock"></i><span>Password</span></label>
           <input id="login-password" type="password" class="form-control" required placeholder="Enter your password" />
         </div>
         <button type="submit" class="btn btn-primary btn-block">Login</button>
@@ -49,36 +50,36 @@
       <!-- 2. Register as Student Form -->
       <form id="form-student-reg" class="hidden">
         <div class="form-group">
-          <label for="sreg-name">Full Name *</label>
+          <label for="sreg-name"><i data-lucide="user"></i><span>Full Name *</span></label>
           <input id="sreg-name" type="text" class="form-control" required placeholder="e.g. Aarav Kumar" />
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="sreg-email">Email *</label>
+            <label for="sreg-email"><i data-lucide="mail"></i><span>Email *</span></label>
             <input id="sreg-email" type="email" class="form-control" required placeholder="aarav@college.edu" />
           </div>
           <div class="form-group">
-            <label for="sreg-password">Password (min 6 chars) *</label>
+            <label for="sreg-password"><i data-lucide="lock"></i><span>Password (min 6 chars) *</span></label>
             <input id="sreg-password" type="password" class="form-control" minlength="6" required />
           </div>
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="sreg-college">College Name</label>
+            <label for="sreg-college"><i data-lucide="building-2"></i><span>College Name</span></label>
             <input id="sreg-college" type="text" class="form-control" placeholder="SJCIT" />
           </div>
           <div class="form-group">
-            <label for="sreg-dept">Department</label>
+            <label for="sreg-dept"><i data-lucide="book-open"></i><span>Department</span></label>
             <input id="sreg-dept" type="text" class="form-control" placeholder="CSE / ISE" />
           </div>
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="sreg-year">Year of Study (1–6)</label>
+            <label for="sreg-year"><i data-lucide="calendar"></i><span>Year of Study (1–6)</span></label>
             <input id="sreg-year" type="number" min="1" max="6" class="form-control" placeholder="2" />
           </div>
           <div class="form-group">
-            <label for="sreg-avatar">Profile Picture (Optional)</label>
+            <label for="sreg-avatar"><i data-lucide="image"></i><span>Profile Picture (Optional)</span></label>
             <input id="sreg-avatar" type="file" accept="image/png,image/jpeg,image/webp" class="form-control" />
           </div>
         </div>
@@ -88,55 +89,55 @@
       <!-- 3. Register as Teacher Form -->
       <form id="form-teacher-reg" class="hidden">
         <div class="form-group">
-          <label for="treg-name">Full Name *</label>
+          <label for="treg-name"><i data-lucide="user"></i><span>Full Name *</span></label>
           <input id="treg-name" type="text" class="form-control" required placeholder="e.g. Rohan Sharma" />
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="treg-email">Email *</label>
+            <label for="treg-email"><i data-lucide="mail"></i><span>Email *</span></label>
             <input id="treg-email" type="email" class="form-control" required placeholder="rohan@college.edu" />
           </div>
           <div class="form-group">
-            <label for="treg-password">Password (min 6 chars) *</label>
+            <label for="treg-password"><i data-lucide="lock"></i><span>Password (min 6 chars) *</span></label>
             <input id="treg-password" type="password" class="form-control" minlength="6" required />
           </div>
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="treg-college">College / Institution</label>
+            <label for="treg-college"><i data-lucide="building-2"></i><span>College / Institution</span></label>
             <input id="treg-college" type="text" class="form-control" placeholder="SJCIT" />
           </div>
           <div class="form-group">
-            <label for="treg-phone">Contact Phone *</label>
+            <label for="treg-phone"><i data-lucide="phone"></i><span>Contact Phone *</span></label>
             <input id="treg-phone" type="text" class="form-control" required placeholder="+91 98765 43210" />
           </div>
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="treg-qual">Qualifications *</label>
+            <label for="treg-qual"><i data-lucide="graduation-cap"></i><span>Qualifications *</span></label>
             <input id="treg-qual" type="text" class="form-control" required placeholder="B.E. CSE / Peer Mentor" />
           </div>
           <div class="form-group">
-            <label for="treg-exp">Experience (Years)</label>
+            <label for="treg-exp"><i data-lucide="briefcase"></i><span>Experience (Years)</span></label>
             <input id="treg-exp" type="number" min="0" value="1" class="form-control" />
           </div>
         </div>
         <div class="form-group">
-          <label for="treg-desc">Subjects &amp; Teaching Bio *</label>
+          <label for="treg-desc"><i data-lucide="file-text"></i><span>Subjects &amp; Teaching Bio *</span></label>
           <textarea id="treg-desc" class="form-control" required placeholder="Describe what skills you plan to teach..."></textarea>
         </div>
         <div class="grid grid-2">
           <div class="form-group">
-            <label for="treg-cert-title">Certificate Title *</label>
+            <label for="treg-cert-title"><i data-lucide="award"></i><span>Certificate Title *</span></label>
             <input id="treg-cert-title" type="text" class="form-control" required placeholder="e.g. Degree / NPTEL Certificate" />
           </div>
           <div class="form-group">
-            <label for="treg-cert-auth">Issuing Authority *</label>
+            <label for="treg-cert-auth"><i data-lucide="shield-check"></i><span>Issuing Authority *</span></label>
             <input id="treg-cert-auth" type="text" class="form-control" required placeholder="e.g. VTU / Coursera" />
           </div>
         </div>
         <div class="form-group">
-          <label for="treg-cert-file">Upload Qualification Certificate (PDF/PNG/JPG) *</label>
+          <label for="treg-cert-file"><i data-lucide="upload"></i><span>Upload Qualification Certificate (PDF/PNG/JPG) *</span></label>
           <input id="treg-cert-file" type="file" accept="application/pdf,image/png,image/jpeg" class="form-control" required />
         </div>
         <button type="submit" class="btn btn-primary btn-block">Register as Teacher</button>
@@ -147,7 +148,7 @@
         <h3 class="mb-1">Reset Password</h3>
         <p class="text-muted text-sm mb-2">Enter your email to receive a password reset link.</p>
         <div class="form-group">
-          <label for="forgot-email">Email</label>
+          <label for="forgot-email"><i data-lucide="mail"></i><span>Email</span></label>
           <input id="forgot-email" type="email" class="form-control" required />
         </div>
         <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
@@ -158,7 +159,7 @@
       <form id="form-reset" class="hidden">
         <h3 class="mb-2">Set New Password</h3>
         <div class="form-group">
-          <label for="reset-password">New Password (min 6 chars)</label>
+          <label for="reset-password"><i data-lucide="lock"></i><span>New Password (min 6 chars)</span></label>
           <input id="reset-password" type="password" class="form-control" minlength="6" required />
         </div>
         <button type="submit" class="btn btn-primary btn-block">Update Password</button>
@@ -175,9 +176,10 @@
 
   <script type="module">
     import { initNavbar } from './js/auth.js';
-    import { apiRequest, showToast, setLoading } from './js/api.js';
+    import { apiRequest, showToast, setLoading, refreshIcons } from './js/api.js';
 
     await initNavbar();
+    refreshIcons();
 
     const params = new URLSearchParams(window.location.search);
     const verifyToken = params.get('verifyToken');

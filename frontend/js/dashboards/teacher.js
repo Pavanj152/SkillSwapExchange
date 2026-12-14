@@ -1,7 +1,8 @@
 import { initNavbar, requirePageAuth } from '../auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading } from '../api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from '../api.js';
 
 await initNavbar({ basePrefix: '../', active: 'teacher' });
+refreshIcons();
 const user = await requirePageAuth(null, '../');
 
 let selectedConceptId = null;
@@ -143,11 +144,12 @@ async function loadTeacherAnalytics() {
     }
 
     document.getElementById('teacher-kpis').innerHTML = `
-      <div class="card"><div class="text-muted text-sm">Concepts</div><h2>${data.totals.totalConcepts}</h2></div>
-      <div class="card"><div class="text-muted text-sm">Total Views</div><h2>${data.totals.totalViews}</h2></div>
-      <div class="card"><div class="text-muted text-sm">Active Learners</div><h2>${data.totals.totalLearners}</h2></div>
-      <div class="card"><div class="text-muted text-sm">Completions</div><h2>${data.totals.totalCompletions}</h2></div>
+      <div class="card kpi-card"><div class="kpi-label"><i data-lucide="book-open"></i><span>Concepts</span></div><div class="kpi-value">${data.totals.totalConcepts}</div></div>
+      <div class="card kpi-card"><div class="kpi-label"><i data-lucide="eye"></i><span>Total Views</span></div><div class="kpi-value">${data.totals.totalViews}</div></div>
+      <div class="card kpi-card"><div class="kpi-label"><i data-lucide="users"></i><span>Active Learners</span></div><div class="kpi-value">${data.totals.totalLearners}</div></div>
+      <div class="card kpi-card"><div class="kpi-label"><i data-lucide="check-circle-2"></i><span>Completions</span></div><div class="kpi-value">${data.totals.totalCompletions}</div></div>
     `;
+    refreshIcons();
 
     // Each Student Analysis Table
     const stuTable = document.getElementById('student-analytics-table');

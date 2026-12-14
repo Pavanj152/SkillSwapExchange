@@ -6,45 +6,70 @@
   <title>SkillSwap — Students Skill Exchange Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <div id="navbar-root"></div>
 
   <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <span class="badge badge-accent">Peer-to-Peer Academic Skill Exchange</span>
-        <h1>Learn Your Way. Understand Every Concept. Test Your Knowledge. Grow Your Skills.</h1>
-        <p>
-          SkillSwap unifies concise video lessons, structured written explanations, code snippets, and interactive quizzes into a single Concept Workspace—taught by verified student mentors and faculty.
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">PEER-TO-PEER LEARNING</span>
+        <h1 class="hero-headline">
+          Learn your way.
+          <span class="hero-headline-italic">Grow every skill.</span>
+        </h1>
+        <p class="hero-lead">
+          SkillSwap unifies concise video lessons, structured written explanations, code snippets, and interactive quizzes into one calm Concept Workspace.
         </p>
-        <div class="hero-actions">
-          <a href="explore.html" class="btn btn-primary">Explore Concepts</a>
-          <a href="auth.html" class="btn btn-secondary">Join SkillSwap</a>
+
+        <div class="hero-popular-card">
+          <div class="hero-popular-title">POPULAR RIGHT NOW</div>
+          <div id="hero-popular-list">
+            <div class="hero-popular-row text-muted">Loading concepts...</div>
+          </div>
         </div>
+
+        <div class="hero-actions">
+          <a href="explore.html" class="btn btn-primary">Explore Concepts &rarr;</a>
+          <a href="auth.html" class="btn btn-secondary">&#9654; Join SkillSwap</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-rings">
+          <div class="hero-arch">
+            <img src="assets/hero.jpg" alt="Students collaborating and studying together" />
+          </div>
+          <div class="hero-chip">
+            <span>📚 CONCEPTS TO EXPLORE: <strong id="hero-total-count">--</strong></span>
+          </div>
+        </div>
+        <p class="hero-caption">Peer-reviewed lessons taught by verified student mentors and faculty.</p>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <section class="mb-3">
-      <h2 class="mb-2">How SkillSwap Works</h2>
+    <section>
+      <span class="eyebrow mb-1">HOW IT WORKS</span>
+      <h2 class="mb-3">Three formats, one unified mastery path</h2>
       <div class="grid grid-3">
         <div class="card concept-card">
           <div>
-            <span class="badge badge-primary mb-1">1. Unified Formats</span>
+            <span class="badge badge-accent mb-2">🎥 Video &amp; 📖 Written</span>
             <h3>Watch, Read, or Combine</h3>
             <p class="text-muted text-sm mt-1">
-              Every Concept gives you a video lesson and a Markdown written explanation with code snippets and downloadable PDF notes—synced to one progress tracker.
+              Every Concept pairs a video lesson with a Markdown written explanation, copyable code snippets, and downloadable PDF notes—synced to one progress tracker.
             </p>
           </div>
         </div>
         <div class="card concept-card">
           <div>
-            <span class="badge badge-success mb-1">2. Verified Mentors</span>
+            <span class="badge badge-success mb-2">✅ Verified Mentors</span>
             <h3>Certificate-Backed Teachers</h3>
             <p class="text-muted text-sm mt-1">
               Peer teachers submit qualification certificates verified by platform administrators before publishing lessons.
@@ -53,7 +78,7 @@
         </div>
         <div class="card concept-card">
           <div>
-            <span class="badge badge-warning mb-1">3. Mastery &amp; Certificates</span>
+            <span class="badge badge-primary mb-2">📝 Quiz &amp; 🏆 Certificate</span>
             <h3>Auto-Graded Quizzes &amp; Badges</h3>
             <p class="text-muted text-sm mt-1">
               Test your understanding with 5 question types, build daily learning streaks, and download PDF Course-Completion Certificates.
@@ -63,10 +88,16 @@
       </div>
     </section>
 
-    <section class="mt-4">
-      <div class="flex-between mb-2">
-        <h2>Featured Categories</h2>
-        <a href="explore.html" class="btn btn-secondary btn-sm">View All Concepts</a>
+    <section class="section-block">
+      <div class="flex-between mb-3">
+        <div>
+          <span class="eyebrow mb-1">CURATED TRACKS</span>
+          <h2>Featured Categories</h2>
+        </div>
+        <a href="explore.html" class="btn btn-secondary btn-sm">
+          <span>View All Concepts</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
       </div>
       <div id="categories-grid" class="grid grid-4">
         <div class="state-box">
@@ -76,8 +107,9 @@
       </div>
     </section>
 
-    <section class="mt-4">
-      <h2 class="mb-2">Popular Concepts</h2>
+    <section class="section-block">
+      <span class="eyebrow mb-1">RECENTLY PUBLISHED</span>
+      <h2 class="mb-3">Popular Concepts</h2>
       <div id="featured-concepts" class="grid grid-3">
         <div class="state-box">
           <div class="spinner" aria-hidden="true"></div>
@@ -96,18 +128,30 @@
 
   <script type="module">
     import { initNavbar } from './js/auth.js';
-    import { apiRequest, escapeHtml } from './js/api.js';
+    import { apiRequest, escapeHtml, refreshIcons } from './js/api.js';
 
     await initNavbar({ active: 'home' });
-
-    const checkIcon = '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Verified"><polyline points="20 6 9 17 4 12"/></svg>';
-    const starIcon = '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
     try {
       const [catData, conceptData] = await Promise.all([
         apiRequest('/concepts/categories'),
         apiRequest('/concepts?limit=6')
       ]);
+
+      document.getElementById('hero-total-count').textContent = conceptData.total ?? conceptData.concepts.length;
+
+      const heroPopular = document.getElementById('hero-popular-list');
+      const topThree = (conceptData.concepts || []).slice(0, 3);
+      if (topThree.length === 0) {
+        heroPopular.innerHTML = '<div class="hero-popular-row text-muted">No published concepts yet.</div>';
+      } else {
+        heroPopular.innerHTML = topThree.map(c => `
+          <div class="hero-popular-row">
+            <a href="concept.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a>
+            <span class="text-muted">${escapeHtml(c.difficulty)} · ⭐ ${Number(c.average_rating).toFixed(1)}</span>
+          </div>
+        `).join('');
+      }
 
       const catGrid = document.getElementById('categories-grid');
       if (catData.categories.length === 0) {
@@ -117,7 +161,7 @@
           <a href="explore.html?category=${encodeURIComponent(cat.slug)}" class="card card-clickable">
             <div>
               <div class="flex-between mb-1">
-                <strong>${escapeHtml(cat.name)}</strong>
+                <h4>${escapeHtml(cat.name)}</h4>
                 <span class="badge badge-primary">${cat.concept_count || 0}</span>
               </div>
               <p class="text-muted text-sm">${escapeHtml(cat.description || '')}</p>
@@ -142,19 +186,21 @@
             </div>
             <div>
               <div class="flex-center flex-wrap mb-2">
-                ${c.has_video ? '<span class="badge badge-accent">Video</span>' : ''}
-                ${c.has_written ? '<span class="badge badge-success">Written</span>' : ''}
-                ${c.has_quiz ? '<span class="badge badge-warning">Quiz</span>' : ''}
+                ${c.has_video ? '<span class="badge badge-accent">🎥 Video</span>' : ''}
+                ${c.has_written ? '<span class="badge badge-success">📖 Written</span>' : ''}
+                ${c.has_quiz ? '<span class="badge badge-warning">📝 Quiz</span>' : ''}
               </div>
               <div class="flex-between text-sm text-muted">
-                <span class="flex-center">By ${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? `<span class="badge badge-success">${checkIcon} Verified</span>` : ''}</span>
-                <span class="flex-center">${starIcon} ${Number(c.average_rating).toFixed(1)}</span>
+                <span>By ${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? '<span class="badge badge-success">✅ Verified</span>' : ''}</span>
+                <span>⭐ ${Number(c.average_rating).toFixed(1)} Rating</span>
               </div>
             </div>
           </article>
         `).join('');
       }
+      refreshIcons();
     } catch (err) {
+      document.getElementById('hero-popular-list').innerHTML = '<div class="hero-popular-row text-muted">Unable to load concepts right now.</div>';
       document.getElementById('categories-grid').innerHTML = `<div class="state-box state-box-error">Unable to load categories: ${escapeHtml(err.message)}</div>`;
       document.getElementById('featured-concepts').innerHTML = '';
     }

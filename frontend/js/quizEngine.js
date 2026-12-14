@@ -1,7 +1,8 @@
 import { requirePageAuth, initNavbar } from './auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading } from './api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from './api.js';
 
 await initNavbar({ active: 'explore' });
+refreshIcons();
 const user = await requirePageAuth();
 
 const params = new URLSearchParams(window.location.search);
@@ -212,6 +213,7 @@ function renderResults(res) {
       ${b.explanation ? `<p class="text-muted text-sm mt-1"><strong>Explanation:</strong> ${escapeHtml(b.explanation)}</p>` : ''}
     </div>
   `).join('');
+  refreshIcons();
 }
 
 function renderAttempts(attempts) {

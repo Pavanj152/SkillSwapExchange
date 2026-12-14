@@ -6,9 +6,10 @@
   <title>Teacher Studio — SkillSwap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/main.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <div id="navbar-root"></div>
@@ -16,6 +17,7 @@
   <main class="container">
     <div class="page-header">
       <div>
+        <span class="eyebrow mb-1">TEACHER STUDIO</span>
         <h1>Teacher Studio</h1>
         <p id="teacher-status-banner" class="text-muted text-sm mt-1">Checking verification status...</p>
       </div>
@@ -23,10 +25,10 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="studio">Content Studio</button>
-      <button class="tab-btn" data-tab="analytics">Student Analysis &amp; Feedback</button>
-      <button class="tab-btn" data-tab="messages">Messages</button>
-      <button class="tab-btn" data-tab="verification">Teacher Verification</button>
+      <button class="tab-btn active" data-tab="studio"><i data-lucide="pen-tool"></i><span>Content Studio</span></button>
+      <button class="tab-btn" data-tab="analytics"><i data-lucide="bar-chart-3"></i><span>Student Analysis &amp; Feedback</span></button>
+      <button class="tab-btn" data-tab="messages"><i data-lucide="message-circle"></i><span>Messages</span></button>
+      <button class="tab-btn" data-tab="verification"><i data-lucide="shield-check"></i><span>Teacher Verification</span></button>
     </div>
 
     <!-- Content Studio Tab -->
@@ -47,37 +49,40 @@
               <p id="wizard-subheading" class="text-muted text-sm mt-1">Complete each step using Next, then publish to Home &amp; Explore Concepts.</p>
             </div>
             <div class="flex-center">
-              <button type="button" id="btn-new-concept-wizard" class="btn btn-secondary btn-sm">+ Start New Concept</button>
+              <button type="button" id="btn-new-concept-wizard" class="btn btn-secondary btn-sm">
+                <i data-lucide="plus"></i>
+                <span>Start New Concept</span>
+              </button>
             </div>
           </div>
 
           <!-- Wizard Stepper -->
           <div class="tabs mb-3" id="wizard-stepper">
             <button type="button" class="tab-btn active" data-step="1">1. Concept Details</button>
-            <button type="button" class="tab-btn" data-step="2">2. Video Lesson</button>
-            <button type="button" class="tab-btn" data-step="3">3. Written Guide</button>
-            <button type="button" class="tab-btn" data-step="4">4. Quiz &amp; Publish</button>
+            <button type="button" class="tab-btn" data-step="2">2. 🎥 Video Lesson</button>
+            <button type="button" class="tab-btn" data-step="3">3. 📖 Written Guide</button>
+            <button type="button" class="tab-btn" data-step="4">4. 📝 Quiz &amp; Publish</button>
           </div>
 
           <!-- Step 1: Concept Details -->
           <form id="form-step-1" class="wizard-step">
             <div class="grid grid-2">
               <div class="form-group">
-                <label for="c-cat">Category *</label>
+                <label for="c-cat"><i data-lucide="folder"></i><span>Category *</span></label>
                 <select id="c-cat" class="form-control" required></select>
               </div>
               <div class="form-group">
-                <label for="c-skill">Skill *</label>
+                <label for="c-skill"><i data-lucide="sparkles"></i><span>Skill *</span></label>
                 <select id="c-skill" class="form-control" required></select>
               </div>
             </div>
             <div class="grid grid-2">
               <div class="form-group">
-                <label for="c-title">Concept Title *</label>
+                <label for="c-title"><i data-lucide="type"></i><span>Concept Title *</span></label>
                 <input id="c-title" type="text" class="form-control" required placeholder="e.g. Dijkstra's Shortest Path" />
               </div>
               <div class="form-group">
-                <label for="c-diff">Difficulty</label>
+                <label for="c-diff"><i data-lucide="bar-chart-2"></i><span>Difficulty</span></label>
                 <select id="c-diff" class="form-control">
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
@@ -86,7 +91,7 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="c-summary">Summary *</label>
+              <label for="c-summary"><i data-lucide="align-left"></i><span>Summary *</span></label>
               <textarea id="c-summary" class="form-control" required placeholder="What will students learn in this concept?"></textarea>
             </div>
             <div class="flex-between mt-2">
@@ -98,20 +103,20 @@
           <!-- Step 2: Video Lesson -->
           <form id="form-video" class="wizard-step hidden">
             <div class="form-group">
-              <label for="v-title">Video Title *</label>
+              <label for="v-title"><i data-lucide="video"></i><span>Video Title *</span></label>
               <input id="v-title" type="text" class="form-control" required />
             </div>
             <div class="form-group">
-              <label for="v-url">YouTube URL or Direct Video URL (or upload MP4/WebM file below)</label>
+              <label for="v-url"><i data-lucide="link"></i><span>YouTube URL or Direct Video URL (or upload MP4/WebM file below)</span></label>
               <input id="v-url" type="url" class="form-control" placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4" />
             </div>
             <div class="grid grid-2">
               <div class="form-group">
-                <label for="v-file">Upload Video File (MP4/WebM)</label>
+                <label for="v-file"><i data-lucide="upload"></i><span>Upload Video File (MP4/WebM)</span></label>
                 <input id="v-file" type="file" accept="video/mp4,video/webm" class="form-control" />
               </div>
               <div class="form-group">
-                <label for="v-caption">WebVTT Captions (.vtt, optional)</label>
+                <label for="v-caption"><i data-lucide="subtitles"></i><span>WebVTT Captions (.vtt, optional)</span></label>
                 <input id="v-caption" type="file" accept=".vtt,text/vtt" class="form-control" />
               </div>
             </div>
@@ -127,20 +132,20 @@
           <!-- Step 3: Written Explanation -->
           <form id="form-written" class="wizard-step hidden">
             <div class="form-group">
-              <label for="w-title">Explanation Title *</label>
+              <label for="w-title"><i data-lucide="book-open"></i><span>Explanation Title *</span></label>
               <input id="w-title" type="text" class="form-control" required />
             </div>
             <div class="form-group">
-              <label for="w-markdown">Markdown Content *</label>
+              <label for="w-markdown"><i data-lucide="file-text"></i><span>Markdown Content *</span></label>
               <textarea id="w-markdown" class="form-control" rows="8" required placeholder="## Key Intuition&#10;Write your structured explanation here..."></textarea>
             </div>
             <div class="grid grid-2">
               <div class="form-group">
-                <label for="w-read-mins">Estimated Read Minutes</label>
+                <label for="w-read-mins"><i data-lucide="clock"></i><span>Estimated Read Minutes</span></label>
                 <input id="w-read-mins" type="number" min="1" value="5" class="form-control" />
               </div>
               <div class="form-group">
-                <label for="w-notes">Downloadable PDF Notes (Optional)</label>
+                <label for="w-notes"><i data-lucide="file-down"></i><span>Downloadable PDF Notes (Optional)</span></label>
                 <input id="w-notes" type="file" accept="application/pdf,image/png,image/jpeg" class="form-control" />
               </div>
             </div>
@@ -199,33 +204,33 @@
           <h3 class="mb-2">Apply for Teacher Verification</h3>
           <form id="form-teacher-apply">
             <div class="form-group">
-              <label for="ta-phone">Contact Phone *</label>
+              <label for="ta-phone"><i data-lucide="phone"></i><span>Contact Phone *</span></label>
               <input id="ta-phone" type="text" class="form-control" required placeholder="+91 98765 43210" />
             </div>
             <div class="form-group">
-              <label for="ta-qual">Qualifications *</label>
+              <label for="ta-qual"><i data-lucide="graduation-cap"></i><span>Qualifications *</span></label>
               <input id="ta-qual" type="text" class="form-control" required placeholder="B.E. CSE / Teaching Assistant / Certified Mentor" />
             </div>
             <div class="form-group">
-              <label for="ta-exp">Experience (Years)</label>
+              <label for="ta-exp"><i data-lucide="briefcase"></i><span>Experience (Years)</span></label>
               <input id="ta-exp" type="number" min="0" value="1" class="form-control" />
             </div>
             <div class="form-group">
-              <label for="ta-desc">Teaching Bio &amp; Subjects *</label>
+              <label for="ta-desc"><i data-lucide="file-text"></i><span>Teaching Bio &amp; Subjects *</span></label>
               <textarea id="ta-desc" class="form-control" required placeholder="Describe the skills you plan to teach..."></textarea>
             </div>
             <div class="grid grid-2">
               <div class="form-group">
-                <label for="ta-cert-title">Certificate Title *</label>
+                <label for="ta-cert-title"><i data-lucide="award"></i><span>Certificate Title *</span></label>
                 <input id="ta-cert-title" type="text" class="form-control" required placeholder="e.g. NPTEL / Degree Certificate" />
               </div>
               <div class="form-group">
-                <label for="ta-cert-auth">Issuing Authority *</label>
+                <label for="ta-cert-auth"><i data-lucide="shield-check"></i><span>Issuing Authority *</span></label>
                 <input id="ta-cert-auth" type="text" class="form-control" required placeholder="e.g. VTU / Coursera / SJCIT" />
               </div>
             </div>
             <div class="form-group">
-              <label for="ta-cert-file">Upload Qualification Certificate (PDF/PNG/JPG, max 10MB) *</label>
+              <label for="ta-cert-file"><i data-lucide="upload"></i><span>Upload Qualification Certificate (PDF/PNG/JPG, max 10MB) *</span></label>
               <input id="ta-cert-file" type="file" accept="application/pdf,image/png,image/jpeg" class="form-control" required />
             </div>
             <button type="submit" class="btn btn-primary">Submit Application</button>

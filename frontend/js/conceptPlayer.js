@@ -1,7 +1,8 @@
 import { initNavbar } from './auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading } from './api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from './api.js';
 
 const user = await initNavbar({ active: 'explore' });
+refreshIcons();
 
 const params = new URLSearchParams(window.location.search);
 const slugOrId = params.get('slug') || params.get('id');
@@ -85,7 +86,7 @@ async function loadConcept() {
     document.getElementById('c-difficulty').textContent = currentConcept.difficulty;
     document.getElementById('c-title').textContent = currentConcept.title;
     document.getElementById('c-summary').textContent = currentConcept.summary || '';
-    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">Verified Teacher</span>' : ''} · Rating ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews)`;
+    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">✅ Verified Teacher</span>' : ''} · ⭐ ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews)`;
 
     const quizBtn = document.getElementById('btn-take-quiz');
     if (data.quiz && data.quiz.is_published) {
@@ -137,7 +138,10 @@ async function loadConcept() {
         const controlsDiv = document.createElement('div');
         controlsDiv.className = 'flex-between mt-2';
         controlsDiv.innerHTML = `
-          <button id="btn-mark-video-watched" class="btn btn-success btn-sm">Mark Video as Watched</button>
+          <button id="btn-mark-video-watched" class="btn btn-success btn-sm">
+            <i data-lucide="check-circle-2"></i>
+            <span>Mark Video as Watched</span>
+          </button>
           <a href="https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}" target="_blank" rel="noopener" class="text-sm text-muted">Open on YouTube &rarr;</a>
         `;
         descEl.insertAdjacentElement('afterend', controlsDiv);
@@ -207,7 +211,7 @@ async function loadConcept() {
       document.getElementById('related-grid').innerHTML = data.relatedConcepts.map(rc => `
         <a href="concept.html?slug=${encodeURIComponent(rc.slug)}" class="card card-clickable">
           <strong>${escapeHtml(rc.title)}</strong>
-          <div class="text-sm text-muted mt-1">${escapeHtml(rc.difficulty)} · Rating ${Number(rc.average_rating).toFixed(1)}</div>
+          <div class="text-sm text-muted mt-1">${escapeHtml(rc.difficulty)} · ⭐ ${Number(rc.average_rating).toFixed(1)}</div>
         </a>
       `).join('');
     }
@@ -221,6 +225,7 @@ async function loadConcept() {
       setMode('written', false);
     }
 
+    refreshIcons();
     loadComments();
     loadReviews();
   } catch (err) {
@@ -258,9 +263,10 @@ document.getElementById('btn-mark-read').addEventListener('click', async () => {
 
 function updateBookmarkBtn() {
   const btn = document.getElementById('btn-bookmark');
-  btn.textContent = isBookmarked ? 'Bookmarked' : 'Bookmark Concept';
+  btn.innerHTML = `<i data-lucide="bookmark"></i><span>${isBookmarked ? 'Bookmarked' : 'Bookmark Concept'}</span>`;
   btn.classList.toggle('btn-primary', isBookmarked);
   btn.classList.toggle('btn-secondary', !isBookmarked);
+  refreshIcons();
 }
 
 document.getElementById('btn-bookmark').addEventListener('click', async () => {
@@ -296,7 +302,7 @@ async function loadComments() {
       <div class="flex-between">
         <div class="flex-center flex-wrap">
           <strong>${escapeHtml(c.full_name)}</strong>
-          ${c.is_verified_teacher ? '<span class="badge badge-success">Teacher</span>' : ''}
+          ${c.is_verified_teacher ? '<span class="badge badge-success">✅ Teacher</span>' : ''}
           <span class="badge badge-neutral">${escapeHtml(c.type)}</span>
           ${c.is_resolved ? '<span class="badge badge-success">Resolved</span>' : ''}
         </div>
@@ -305,6 +311,7 @@ async function loadComments() {
       <p class="mt-1">${escapeHtml(c.body)}</p>
     </div>
   `).join('');
+  refreshIcons();
 }
 
 document.getElementById('form-comment').addEventListener('submit', async (e) => {
@@ -340,12 +347,13 @@ async function loadReviews() {
   list.innerHTML = reviews.map(r => `
     <div class="list-row">
       <div class="flex-between">
-        <strong>${escapeHtml(r.full_name)} · ${r.rating} / 5</strong>
+        <strong>${escapeHtml(r.full_name)} · ⭐ ${r.rating} / 5</strong>
         <span class="text-sm text-muted">${new Date(r.created_at).toLocaleDateString()}</span>
       </div>
       <p class="mt-1 text-sm">${escapeHtml(r.review_text || '')}</p>
     </div>
   `).join('');
+  refreshIcons();
 }
 
 document.getElementById('form-review').addEventListener('submit', async (e) => {

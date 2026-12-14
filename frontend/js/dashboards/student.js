@@ -1,7 +1,8 @@
 import { initNavbar, requirePageAuth } from '../auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading } from '../api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from '../api.js';
 
 await initNavbar({ basePrefix: '../', active: 'student' });
+refreshIcons();
 const user = await requirePageAuth(null, '../');
 
 if (user) {
@@ -65,8 +66,8 @@ async function loadDashboard() {
           datasets: [{
             label: 'Quiz Score (%)',
             data: reversed.map(q => Number(q.percentage)),
-            borderColor: '#1e40af',
-            backgroundColor: 'rgba(30, 64, 175, 0.12)',
+            borderColor: '#4F6B55',
+            backgroundColor: 'rgba(79, 107, 85, 0.14)',
             fill: true,
             tension: 0.3
           }]
@@ -163,11 +164,12 @@ async function loadDashboard() {
     badgesEl.innerHTML = dash.achievements.length === 0
       ? '<p>No badges earned yet.</p>'
       : dash.achievements.map(a => `
-        <div style="border-bottom:1px solid var(--color-border); padding:0.55rem 0;">
-          <span class="badge badge-success">★ ${escapeHtml(a.title)}</span>
+        <div class="list-row">
+          <span class="badge badge-success">🏆 ${escapeHtml(a.title)}</span>
           <p class="text-sm text-muted mt-1">${escapeHtml(a.description || '')}</p>
         </div>
       `).join('');
+    refreshIcons();
   } catch (err) {
     showToast(err.message, 'error');
   }

@@ -6,12 +6,13 @@
   <title>Concept Workspace — SkillSwap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/workspace.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <div id="navbar-root"></div>
@@ -30,7 +31,10 @@
           <p id="c-teacher" class="text-sm text-muted mt-1"></p>
         </div>
         <div class="concept-header-aside">
-          <button id="btn-bookmark" class="btn btn-secondary btn-sm">Bookmark Concept</button>
+          <button id="btn-bookmark" class="btn btn-secondary btn-sm">
+            <i data-lucide="bookmark"></i>
+            <span>Bookmark Concept</span>
+          </button>
           <div class="text-sm text-muted">
             Status: <strong id="c-status">Not Started</strong>
           </div>
@@ -46,11 +50,11 @@
     <!-- Mode Switcher -->
     <div class="mode-switcher">
       <div class="mode-buttons" role="tablist" aria-label="Learning format">
-        <button id="btn-video" class="mode-btn active" data-mode="video">Watch Video</button>
-        <button id="btn-written" class="mode-btn" data-mode="written">Read Explanation</button>
+        <button id="btn-video" class="mode-btn active" data-mode="video">🎥 Watch Video</button>
+        <button id="btn-written" class="mode-btn" data-mode="written">📖 Read Explanation</button>
         <button id="btn-combined" class="mode-btn" data-mode="combined">Combined View</button>
       </div>
-      <a id="btn-take-quiz" class="btn btn-primary" href="#">Take Quiz &rarr;</a>
+      <a id="btn-take-quiz" class="btn btn-primary" href="#">📝 Take Quiz &rarr;</a>
     </div>
 
     <!-- Unified Workspace -->
@@ -78,24 +82,27 @@
         <div id="diagrams-area" class="mt-2"></div>
         <div id="downloadable-notes" class="mt-2"></div>
         <div class="pane-footer">
-          <button id="btn-mark-read" class="btn btn-success btn-sm">Mark Explanation as Read</button>
+          <button id="btn-mark-read" class="btn btn-success btn-sm">
+            <i data-lucide="check-circle-2"></i>
+            <span>Mark Explanation as Read</span>
+          </button>
         </div>
       </section>
     </div>
 
     <!-- Related Concepts -->
-    <section id="related-section" class="mt-4 hidden">
+    <section id="related-section" class="section-block hidden">
       <h3 class="mb-2">Next in This Skill Track</h3>
       <div id="related-grid" class="grid grid-4"></div>
     </section>
 
     <!-- Below-the-fold Community & Actions -->
-    <section class="card mt-4">
+    <section class="card section-block">
       <div class="tabs">
-        <button class="tab-btn active" data-ctab="comments">Comments &amp; Q&amp;A</button>
-        <button class="tab-btn" data-ctab="reviews">Reviews &amp; Ratings</button>
-        <button class="tab-btn" data-ctab="message">Message Teacher</button>
-        <button class="tab-btn" data-ctab="report">Report Content</button>
+        <button class="tab-btn active" data-ctab="comments"><i data-lucide="message-square"></i><span>Comments &amp; Q&amp;A</span></button>
+        <button class="tab-btn" data-ctab="reviews"><i data-lucide="star"></i><span>Reviews &amp; Ratings</span></button>
+        <button class="tab-btn" data-ctab="message"><i data-lucide="send"></i><span>Message Teacher</span></button>
+        <button class="tab-btn" data-ctab="report"><i data-lucide="flag"></i><span>Report Content</span></button>
       </div>
 
       <!-- Comments Tab -->
@@ -123,11 +130,11 @@
           <div class="form-group">
             <label for="review-rating">Your Rating (1–5)</label>
             <select id="review-rating" class="form-control rating-select">
-              <option value="5">5 / 5 — Excellent</option>
-              <option value="4">4 / 5 — Good</option>
-              <option value="3">3 / 5 — Average</option>
-              <option value="2">2 / 5 — Needs Work</option>
-              <option value="1">1 / 5 — Poor</option>
+              <option value="5">⭐ 5 / 5 — Excellent</option>
+              <option value="4">⭐ 4 / 5 — Good</option>
+              <option value="3">⭐ 3 / 5 — Average</option>
+              <option value="2">⭐ 2 / 5 — Needs Work</option>
+              <option value="1">⭐ 1 / 5 — Poor</option>
             </select>
           </div>
           <div class="form-group">

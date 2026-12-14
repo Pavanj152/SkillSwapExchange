@@ -1,4 +1,4 @@
-import { apiRequest, showToast, escapeHtml } from './api.js';
+import { apiRequest, showToast, escapeHtml, refreshIcons } from './api.js';
 
 let cachedUser = null;
 
@@ -44,41 +44,60 @@ export async function initNavbar({ basePrefix = '', active = '' } = {}) {
     <header class="navbar">
       <div class="container navbar-inner">
         <a href="${basePrefix}index.html" class="brand">
-          <span class="brand-badge" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-            </svg>
+          <img src="${basePrefix}assets/logo.png" alt="SkillSwap logo" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-title">SkillSwap</span>
+            <span class="brand-subtitle">STUDENT SKILL EXCHANGE</span>
           </span>
-          <span>SkillSwap</span>
         </a>
         <nav class="nav-links" id="primary-nav" aria-label="Primary">
-          <a href="${basePrefix}index.html" class="${active === 'home' ? 'active' : ''}">Home</a>
-          <a href="${basePrefix}explore.html" class="${active === 'explore' ? 'active' : ''}">Explore Concepts</a>
-          ${user ? `<a href="${basePrefix}dashboards/student.html" class="${active === 'student' ? 'active' : ''}">Student Hub</a>` : ''}
-          ${user && (user.role === 'teacher' || user.role === 'student') ? `<a href="${basePrefix}dashboards/teacher.html" class="${active === 'teacher' ? 'active' : ''}">Teacher Studio</a>` : ''}
-          ${user?.role === 'admin' ? `<a href="${basePrefix}dashboards/admin.html" class="${active === 'admin' ? 'active' : ''}">Admin Panel</a>` : ''}
+          <a href="${basePrefix}index.html" class="${active === 'home' ? 'active' : ''}">
+            <i data-lucide="home"></i><span>Home</span>
+          </a>
+          <a href="${basePrefix}explore.html" class="${active === 'explore' ? 'active' : ''}">
+            <i data-lucide="compass"></i><span>Explore Concepts</span>
+          </a>
+          ${user ? `
+            <a href="${basePrefix}dashboards/student.html" class="${active === 'student' ? 'active' : ''}">
+              <i data-lucide="graduation-cap"></i><span>Student Hub</span>
+            </a>
+          ` : ''}
+          ${user && (user.role === 'teacher' || user.role === 'student') ? `
+            <a href="${basePrefix}dashboards/teacher.html" class="${active === 'teacher' ? 'active' : ''}">
+              <i data-lucide="book-open-check"></i><span>Teacher Studio</span>
+            </a>
+          ` : ''}
+          ${user?.role === 'admin' ? `
+            <a href="${basePrefix}dashboards/admin.html" class="${active === 'admin' ? 'active' : ''}">
+              <i data-lucide="shield-check"></i><span>Admin Panel</span>
+            </a>
+          ` : ''}
         </nav>
         <div class="nav-actions">
           ${user ? `
             <a href="${dashboardHref}" class="btn btn-secondary btn-sm">
-              ${escapeHtml(user.full_name.split(' ')[0])} (${escapeHtml(user.role)})
+              <i data-lucide="user"></i>
+              <span>${escapeHtml(user.full_name.split(' ')[0])} (${escapeHtml(user.role)})</span>
             </a>
-            <button id="btn-logout" class="btn btn-primary btn-sm">Logout</button>
+            <button id="btn-logout" class="btn btn-primary btn-sm">
+              <i data-lucide="log-out"></i>
+              <span>Logout</span>
+            </button>
           ` : `
-            <a href="${basePrefix}auth.html" class="btn btn-primary btn-sm">Login / Register</a>
+            <a href="${basePrefix}auth.html" class="btn btn-primary btn-sm">
+              <i data-lucide="log-in"></i>
+              <span>Login / Register</span>
+            </a>
           `}
           <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
+            <i data-lucide="menu"></i>
           </button>
         </div>
       </div>
     </header>
   `;
+
+  refreshIcons();
 
   const toggleBtn = document.getElementById('nav-toggle-btn');
   const navLinks = document.getElementById('primary-nav');

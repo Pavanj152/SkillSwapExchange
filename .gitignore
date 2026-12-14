@@ -4,3 +4,7 @@ backend/node_modules/
 backend/.env
 .vercel
 .DS_Store
+
+
+.vercel
+.env*
