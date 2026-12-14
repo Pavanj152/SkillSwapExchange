@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Governance Panel — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Admin Governance Panel</h1>
+        <p class="text-muted text-sm mt-1">Verify teacher certificates, moderate concepts, manage users, and review reports.</p>
+      </div>
+    </div>
+
+    <div id="admin-stats" class="grid grid-4 mb-3"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="applications">Teacher Verification Queue</button>
+      <button class="tab-btn" data-tab="concepts">Content Moderation</button>
+      <button class="tab-btn" data-tab="users">User &amp; Role Manager</button>
+      <button class="tab-btn" data-tab="catalog">Categories &amp; Skills</button>
+      <button class="tab-btn" data-tab="logs">Reports &amp; Activity Logs</button>
+    </div>
+
+    <section id="tab-applications">
+      <div id="apps-queue" class="grid">Loading...</div>
+    </section>
+
+    <section id="tab-concepts" class="hidden">
+      <div class="card table-wrap" id="admin-concepts-table">Loading...</div>
+    </section>
+
+    <section id="tab-users" class="hidden">
+      <div class="card table-wrap" id="admin-users-table">Loading...</div>
+    </section>
+
+    <section id="tab-catalog" class="hidden">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="mb-2">Add Category</h3>
+          <form id="form-add-cat">
+            <div class="form-group">
+              <label for="cat-name">Category Name</label>
+              <input id="cat-name" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="cat-desc">Description</label>
+              <textarea id="cat-desc" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Create Category</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 class="mb-2">Add Skill</h3>
+          <form id="form-add-skill">
+            <div class="form-group">
+              <label for="sk-cat">Category</label>
+              <select id="sk-cat" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="sk-name">Skill Name</label>
+              <input id="sk-name" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="sk-desc">Description</label>
+              <textarea id="sk-desc" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Create Skill</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-logs" class="hidden">
+      <div class="card table-wrap" id="admin-logs-table">Loading...</div>
+    </section>
+  </main>
+
+  <!-- Inline Certificate Preview Modal -->
+  <div id="cert-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="flex-between mb-2">
+        <h3 id="cert-modal-title">Certificate Preview</h3>
+        <button id="btn-close-cert-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="cert-preview-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/dashboards/admin.js"></script>
+</body>
+</html>

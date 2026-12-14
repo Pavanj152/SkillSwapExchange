@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Students Skill Exchange Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="badge badge-accent">Peer-to-Peer Academic Skill Exchange</span>
+        <h1>Learn Your Way. Understand Every Concept. Test Your Knowledge. Grow Your Skills.</h1>
+        <p>
+          SkillSwap unifies concise video lessons, structured written explanations, code snippets, and interactive quizzes into a single Concept Workspace—taught by verified student mentors and faculty.
+        </p>
+        <div class="hero-actions">
+          <a href="explore.html" class="btn btn-primary">Explore Concepts</a>
+          <a href="auth.html" class="btn btn-secondary">Join SkillSwap</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="mb-3">
+      <h2 class="mb-2">How SkillSwap Works</h2>
+      <div class="grid grid-3">
+        <div class="card concept-card">
+          <div>
+            <span class="badge badge-primary mb-1">1. Unified Formats</span>
+            <h3>Watch, Read, or Combine</h3>
+            <p class="text-muted text-sm mt-1">
+              Every Concept gives you a video lesson and a Markdown written explanation with code snippets and downloadable PDF notes—synced to one progress tracker.
+            </p>
+          </div>
+        </div>
+        <div class="card concept-card">
+          <div>
+            <span class="badge badge-success mb-1">2. Verified Mentors</span>
+            <h3>Certificate-Backed Teachers</h3>
+            <p class="text-muted text-sm mt-1">
+              Peer teachers submit qualification certificates verified by platform administrators before publishing lessons.
+            </p>
+          </div>
+        </div>
+        <div class="card concept-card">
+          <div>
+            <span class="badge badge-warning mb-1">3. Mastery &amp; Certificates</span>
+            <h3>Auto-Graded Quizzes &amp; Badges</h3>
+            <p class="text-muted text-sm mt-1">
+              Test your understanding with 5 question types, build daily learning streaks, and download PDF Course-Completion Certificates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-4">
+      <div class="flex-between mb-2">
+        <h2>Featured Categories</h2>
+        <a href="explore.html" class="btn btn-secondary btn-sm">View All Concepts</a>
+      </div>
+      <div id="categories-grid" class="grid grid-4">
+        <div class="state-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading categories...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-4">
+      <h2 class="mb-2">Popular Concepts</h2>
+      <div id="featured-concepts" class="grid grid-3">
+        <div class="state-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading concepts...</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/auth.js';
+    import { apiRequest, escapeHtml } from './js/api.js';
+
+    await initNavbar({ active: 'home' });
+
+    const checkIcon = '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Verified"><polyline points="20 6 9 17 4 12"/></svg>';
+    const starIcon = '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    try {
+      const [catData, conceptData] = await Promise.all([
+        apiRequest('/concepts/categories'),
+        apiRequest('/concepts?limit=6')
+      ]);
+
+      const catGrid = document.getElementById('categories-grid');
+      if (catData.categories.length === 0) {
+        catGrid.innerHTML = '<div class="state-box">No categories available yet.</div>';
+      } else {
+        catGrid.innerHTML = catData.categories.map(cat => `
+          <a href="explore.html?category=${encodeURIComponent(cat.slug)}" class="card card-clickable">
+            <div>
+              <div class="flex-between mb-1">
+                <strong>${escapeHtml(cat.name)}</strong>
+                <span class="badge badge-primary">${cat.concept_count || 0}</span>
+              </div>
+              <p class="text-muted text-sm">${escapeHtml(cat.description || '')}</p>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      const featGrid = document.getElementById('featured-concepts');
+      if (conceptData.concepts.length === 0) {
+        featGrid.innerHTML = '<div class="state-box">No published concepts yet.</div>';
+      } else {
+        featGrid.innerHTML = conceptData.concepts.map(c => `
+          <article class="card concept-card">
+            <div>
+              <div class="flex-between mb-1">
+                <span class="badge badge-neutral">${escapeHtml(c.category_name)}</span>
+                <span class="badge badge-primary">${escapeHtml(c.difficulty)}</span>
+              </div>
+              <h3 class="mb-1"><a href="concept.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a></h3>
+              <p class="text-muted text-sm mb-2">${escapeHtml(c.summary || '')}</p>
+            </div>
+            <div>
+              <div class="flex-center flex-wrap mb-2">
+                ${c.has_video ? '<span class="badge badge-accent">Video</span>' : ''}
+                ${c.has_written ? '<span class="badge badge-success">Written</span>' : ''}
+                ${c.has_quiz ? '<span class="badge badge-warning">Quiz</span>' : ''}
+              </div>
+              <div class="flex-between text-sm text-muted">
+                <span class="flex-center">By ${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? `<span class="badge badge-success">${checkIcon} Verified</span>` : ''}</span>
+                <span class="flex-center">${starIcon} ${Number(c.average_rating).toFixed(1)}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    } catch (err) {
+      document.getElementById('categories-grid').innerHTML = `<div class="state-box state-box-error">Unable to load categories: ${escapeHtml(err.message)}</div>`;
+      document.getElementById('featured-concepts').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

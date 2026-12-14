@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept Quiz — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <a id="back-to-concept" href="explore.html" class="text-sm">&larr; Back to Concept</a>
+        <h1 id="quiz-title" class="mt-1">Loading Quiz...</h1>
+        <p id="quiz-instructions" class="text-muted text-sm mt-1"></p>
+      </div>
+      <div class="quiz-timer-card" aria-live="polite">
+        <span class="text-sm text-muted">Time Remaining:</span>
+        <strong id="quiz-timer" class="quiz-timer-value">--:--</strong>
+      </div>
+    </div>
+
+    <!-- Quiz Active View -->
+    <div id="quiz-runner" class="quiz-layout">
+      <aside class="card">
+        <h4 class="mb-2">Questions</h4>
+        <div id="q-nav" class="question-nav-grid mb-2"></div>
+        <div class="text-sm text-muted mb-2" id="quiz-meta"></div>
+        <button id="btn-submit-quiz" class="btn btn-primary btn-block">Submit Quiz</button>
+      </aside>
+
+      <section class="card">
+        <div class="flex-between mb-2">
+          <span id="q-counter" class="badge badge-primary">Question 1</span>
+          <span id="q-marks" class="badge badge-neutral">2 marks</span>
+        </div>
+        <h3 id="q-prompt" class="mb-3"></h3>
+        <div id="q-input-area"></div>
+        <div class="flex-between mt-3 pt-2">
+          <button id="btn-prev-q" class="btn btn-secondary btn-sm">Previous</button>
+          <button id="btn-next-q" class="btn btn-primary btn-sm">Next</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Results View -->
+    <section id="quiz-results" class="hidden">
+      <div class="card mb-3">
+        <div class="flex-between">
+          <div>
+            <h2 id="res-heading">Quiz Results</h2>
+            <p id="res-summary" class="text-muted mt-1"></p>
+          </div>
+          <div class="flex-center flex-wrap">
+            <button id="btn-retake" class="btn btn-secondary">Retake Quiz</button>
+            <a id="btn-return-concept" href="#" class="btn btn-primary">Back to Concept</a>
+          </div>
+        </div>
+      </div>
+      <div id="res-breakdown" class="grid"></div>
+    </section>
+
+    <!-- Attempt History -->
+    <section class="card mt-4">
+      <h3 class="mb-2">Your Attempt History</h3>
+      <div id="attempt-history" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/quizEngine.js"></script>
+</body>
+</html>

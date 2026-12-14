@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Register — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container auth-container">
+    <div id="token-banner" class="card mb-2 hidden"></div>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="student-reg">Register as Student</button>
+        <button class="tab-btn" data-tab="teacher-reg">Register as Teacher</button>
+      </div>
+
+      <!-- 1. Login Form -->
+      <form id="form-login">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" class="form-control" required placeholder="student@skillswap.edu" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" class="form-control" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+        <div class="demo-row">
+          <button type="button" id="btn-demo-student" class="btn btn-secondary btn-sm">Demo Student</button>
+          <button type="button" id="btn-demo-teacher" class="btn btn-secondary btn-sm">Demo Teacher</button>
+          <button type="button" id="btn-demo-admin" class="btn btn-secondary btn-sm">Demo Admin</button>
+        </div>
+
+        <p class="auth-footer-link text-muted">
+          <a href="#" id="link-forgot">Forgot password?</a>
+        </p>
+      </form>
+
+      <!-- 2. Register as Student Form -->
+      <form id="form-student-reg" class="hidden">
+        <div class="form-group">
+          <label for="sreg-name">Full Name *</label>
+          <input id="sreg-name" type="text" class="form-control" required placeholder="e.g. Aarav Kumar" />
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="sreg-email">Email *</label>
+            <input id="sreg-email" type="email" class="form-control" required placeholder="aarav@college.edu" />
+          </div>
+          <div class="form-group">
+            <label for="sreg-password">Password (min 6 chars) *</label>
+            <input id="sreg-password" type="password" class="form-control" minlength="6" required />
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="sreg-college">College Name</label>
+            <input id="sreg-college" type="text" class="form-control" placeholder="SJCIT" />
+          </div>
+          <div class="form-group">
+            <label for="sreg-dept">Department</label>
+            <input id="sreg-dept" type="text" class="form-control" placeholder="CSE / ISE" />
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="sreg-year">Year of Study (1–6)</label>
+            <input id="sreg-year" type="number" min="1" max="6" class="form-control" placeholder="2" />
+          </div>
+          <div class="form-group">
+            <label for="sreg-avatar">Profile Picture (Optional)</label>
+            <input id="sreg-avatar" type="file" accept="image/png,image/jpeg,image/webp" class="form-control" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register as Student</button>
+      </form>
+
+      <!-- 3. Register as Teacher Form -->
+      <form id="form-teacher-reg" class="hidden">
+        <div class="form-group">
+          <label for="treg-name">Full Name *</label>
+          <input id="treg-name" type="text" class="form-control" required placeholder="e.g. Rohan Sharma" />
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="treg-email">Email *</label>
+            <input id="treg-email" type="email" class="form-control" required placeholder="rohan@college.edu" />
+          </div>
+          <div class="form-group">
+            <label for="treg-password">Password (min 6 chars) *</label>
+            <input id="treg-password" type="password" class="form-control" minlength="6" required />
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="treg-college">College / Institution</label>
+            <input id="treg-college" type="text" class="form-control" placeholder="SJCIT" />
+          </div>
+          <div class="form-group">
+            <label for="treg-phone">Contact Phone *</label>
+            <input id="treg-phone" type="text" class="form-control" required placeholder="+91 98765 43210" />
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="treg-qual">Qualifications *</label>
+            <input id="treg-qual" type="text" class="form-control" required placeholder="B.E. CSE / Peer Mentor" />
+          </div>
+          <div class="form-group">
+            <label for="treg-exp">Experience (Years)</label>
+            <input id="treg-exp" type="number" min="0" value="1" class="form-control" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="treg-desc">Subjects &amp; Teaching Bio *</label>
+          <textarea id="treg-desc" class="form-control" required placeholder="Describe what skills you plan to teach..."></textarea>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="treg-cert-title">Certificate Title *</label>
+            <input id="treg-cert-title" type="text" class="form-control" required placeholder="e.g. Degree / NPTEL Certificate" />
+          </div>
+          <div class="form-group">
+            <label for="treg-cert-auth">Issuing Authority *</label>
+            <input id="treg-cert-auth" type="text" class="form-control" required placeholder="e.g. VTU / Coursera" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="treg-cert-file">Upload Qualification Certificate (PDF/PNG/JPG) *</label>
+          <input id="treg-cert-file" type="file" accept="application/pdf,image/png,image/jpeg" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register as Teacher</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="form-forgot" class="hidden">
+        <h3 class="mb-1">Reset Password</h3>
+        <p class="text-muted text-sm mb-2">Enter your email to receive a password reset link.</p>
+        <div class="form-group">
+          <label for="forgot-email">Email</label>
+          <input id="forgot-email" type="email" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+        <p class="text-sm mt-2"><a href="#" id="link-back-login">&larr; Back to Login</a></p>
+      </form>
+
+      <!-- Reset Password Form -->
+      <form id="form-reset" class="hidden">
+        <h3 class="mb-2">Set New Password</h3>
+        <div class="form-group">
+          <label for="reset-password">New Password (min 6 chars)</label>
+          <input id="reset-password" type="password" class="form-control" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/auth.js';
+    import { apiRequest, showToast, setLoading } from './js/api.js';
+
+    await initNavbar();
+
+    const params = new URLSearchParams(window.location.search);
+    const verifyToken = params.get('verifyToken');
+    const resetToken = params.get('resetToken');
+    const banner = document.getElementById('token-banner');
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const forms = {
+      login: document.getElementById('form-login'),
+      'student-reg': document.getElementById('form-student-reg'),
+      'teacher-reg': document.getElementById('form-teacher-reg'),
+      forgot: document.getElementById('form-forgot'),
+      reset: document.getElementById('form-reset')
+    };
+
+    function switchTab(name) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      Object.entries(forms).forEach(([key, el]) => el.classList.toggle('hidden', key !== name));
+    }
+
+    tabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    document.getElementById('link-forgot').addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('forgot');
+    });
+    document.getElementById('link-back-login').addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('login');
+    });
+
+    if (verifyToken) {
+      banner.classList.remove('hidden');
+      banner.textContent = 'Verifying your email...';
+      try {
+        const res = await apiRequest(`/auth/verify-email/${encodeURIComponent(verifyToken)}`);
+        banner.innerHTML = `<strong class="text-success">${res.message}</strong>`;
+      } catch (err) {
+        banner.innerHTML = `<strong class="text-danger">${err.message}</strong>`;
+      }
+    }
+
+    if (resetToken) switchTab('reset');
+
+    function redirectByRole(user) {
+      if (user.role === 'admin') window.location.href = 'dashboards/admin.html';
+      else if (user.role === 'teacher') window.location.href = 'dashboards/teacher.html';
+      else window.location.href = 'dashboards/student.html';
+    }
+
+    forms.login.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Logging in...');
+      try {
+        const data = await apiRequest('/auth/login', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('login-email').value,
+            password: document.getElementById('login-password').value
+          }
+        });
+        showToast('Welcome back!', 'success');
+        redirectByRole(data.user);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('btn-demo-student').addEventListener('click', () => {
+      document.getElementById('login-email').value = 'student@skillswap.edu';
+      document.getElementById('login-password').value = 'Student@123';
+    });
+    document.getElementById('btn-demo-teacher').addEventListener('click', () => {
+      document.getElementById('login-email').value = 'teacher@skillswap.edu';
+      document.getElementById('login-password').value = 'Teacher@123';
+    });
+    document.getElementById('btn-demo-admin').addEventListener('click', () => {
+      document.getElementById('login-email').value = 'admin@skillswap.edu';
+      document.getElementById('login-password').value = 'Admin@123';
+    });
+
+    forms['student-reg'].addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Creating student account...');
+      try {
+        const fd = new FormData();
+        fd.append('full_name', document.getElementById('sreg-name').value);
+        fd.append('email', document.getElementById('sreg-email').value);
+        fd.append('password', document.getElementById('sreg-password').value);
+        fd.append('college_name', document.getElementById('sreg-college').value);
+        fd.append('department', document.getElementById('sreg-dept').value);
+        const yr = document.getElementById('sreg-year').value;
+        if (yr) fd.append('year_of_study', yr);
+        const avatar = document.getElementById('sreg-avatar').files[0];
+        if (avatar) fd.append('avatar', avatar);
+
+        const data = await apiRequest('/auth/register', { method: 'POST', body: fd, isFormData: true });
+        showToast(data.message, 'success');
+        redirectByRole(data.user);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    forms['teacher-reg'].addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Submitting teacher registration...');
+      try {
+        const regFd = new FormData();
+        regFd.append('full_name', document.getElementById('treg-name').value);
+        regFd.append('email', document.getElementById('treg-email').value);
+        regFd.append('password', document.getElementById('treg-password').value);
+        regFd.append('college_name', document.getElementById('treg-college').value);
+        await apiRequest('/auth/register', { method: 'POST', body: regFd, isFormData: true });
+
+        const applyFd = new FormData();
+        applyFd.append('contact_phone', document.getElementById('treg-phone').value);
+        applyFd.append('qualifications', document.getElementById('treg-qual').value);
+        applyFd.append('experience_years', document.getElementById('treg-exp').value);
+        applyFd.append('description', document.getElementById('treg-desc').value);
+        applyFd.append('certificate_title', document.getElementById('treg-cert-title').value);
+        applyFd.append('issuing_authority', document.getElementById('treg-cert-auth').value);
+        applyFd.append('certificate', document.getElementById('treg-cert-file').files[0]);
+
+        await apiRequest('/teacher/apply', { method: 'POST', body: applyFd, isFormData: true });
+        showToast('Teacher registration & certificate submitted for Admin review!', 'success');
+        window.location.href = 'dashboards/teacher.html';
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    forms.forgot.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Sending...');
+      try {
+        const data = await apiRequest('/auth/forgot-password', {
+          method: 'POST',
+          body: { email: document.getElementById('forgot-email').value }
+        });
+        showToast(data.message, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    forms.reset.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      setLoading(btn, true, 'Updating...');
+      try {
+        const data = await apiRequest(`/auth/reset-password/${encodeURIComponent(resetToken)}`, {
+          method: 'POST',
+          body: { password: document.getElementById('reset-password').value }
+        });
+        showToast(data.message, 'success');
+        switchTab('login');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>

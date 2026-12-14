@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container">
+    <!-- Welcome & Streak -->
+    <div class="card mb-3 flex-between">
+      <div>
+        <h1 id="welcome-name">Student Hub</h1>
+        <p id="welcome-meta" class="text-muted text-sm mt-1"></p>
+      </div>
+      <div class="flex-center flex-wrap">
+        <div class="streak-pill">
+          <strong id="streak-count">0</strong>
+          <span>Day Streak</span>
+        </div>
+        <a href="teacher.html" class="btn btn-secondary btn-sm">Apply to Teach</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Progress</button>
+      <button class="tab-btn" data-tab="certificates">Certificates &amp; Badges</button>
+      <button class="tab-btn" data-tab="messages">Messages &amp; Notifications</button>
+      <button class="tab-btn" data-tab="profile">Profile Settings</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <section id="tab-overview">
+      <div class="grid grid-2 mb-3">
+        <div class="card">
+          <h3 class="mb-2">Recently Viewed Concepts</h3>
+          <div id="recent-list" class="text-muted text-sm">Loading...</div>
+        </div>
+        <div class="card">
+          <h3 class="mb-2">Quiz Performance</h3>
+          <canvas id="quiz-chart" height="180"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="mb-2">Recommended for You</h3>
+          <div id="recommended-list" class="text-muted text-sm">Loading...</div>
+        </div>
+        <div class="card">
+          <h3 class="mb-2">Saved Bookmarks</h3>
+          <div id="bookmarks-list" class="text-muted text-sm">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates & Badges Tab -->
+    <section id="tab-certificates" class="hidden">
+      <div class="card mb-3">
+        <h3 class="mb-2">Skill Track Progress &amp; Course Certificates</h3>
+        <div id="skill-tracks-list" class="grid grid-2"></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="mb-2">Earned Course-Completion Certificates</h3>
+          <div id="certs-list" class="text-muted text-sm">No certificates yet.</div>
+        </div>
+        <div class="card">
+          <h3 class="mb-2">Achievement Badges</h3>
+          <div id="badges-list" class="text-muted text-sm">Complete quizzes to earn badges.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Messages & Notifications Tab -->
+    <section id="tab-messages" class="hidden">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="flex-between mb-2">
+            <h3>Notifications</h3>
+            <button id="btn-read-all" class="btn btn-secondary btn-sm">Mark All Read</button>
+          </div>
+          <div id="notifications-list" class="text-muted text-sm">Loading...</div>
+        </div>
+        <div class="card">
+          <h3 class="mb-2">Conversations</h3>
+          <div id="conversations-list" class="text-muted text-sm mb-2">Loading...</div>
+          <div id="chat-box" class="chat-box hidden">
+            <h4 id="chat-partner-name" class="mb-1"></h4>
+            <div id="chat-messages" class="chat-messages-box"></div>
+            <form id="form-chat-reply" class="flex-center">
+              <input id="chat-reply-input" type="text" class="form-control" placeholder="Type a reply..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Tab -->
+    <section id="tab-profile" class="hidden">
+      <div class="card profile-card">
+        <h3 class="mb-2">Update Profile</h3>
+        <form id="form-profile">
+          <div class="form-group">
+            <label for="p-name">Full Name</label>
+            <input id="p-name" type="text" class="form-control" required />
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label for="p-college">College</label>
+              <input id="p-college" type="text" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="p-dept">Department</label>
+              <input id="p-dept" type="text" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="p-bio">Bio</label>
+            <textarea id="p-bio" class="form-control"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/dashboards/student.js"></script>
+</body>
+</html>

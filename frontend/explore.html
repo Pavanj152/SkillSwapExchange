@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Concepts — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Explore Unified Concepts</h1>
+        <p class="text-muted">Search across video lessons, written guides, and mastery quizzes.</p>
+      </div>
+      <div class="verify-box">
+        <input id="verify-code-input" type="text" class="form-control" placeholder="Verify Cert Code (SS-...)" aria-label="Certificate verification code" />
+        <button id="btn-verify-cert" class="btn btn-secondary btn-sm">Verify</button>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <form id="filter-form" class="filter-grid">
+        <div class="form-group">
+          <label for="f-query">Search</label>
+          <input id="f-query" type="text" class="form-control" placeholder="e.g. BFS, PostgreSQL, React..." />
+        </div>
+        <div class="form-group">
+          <label for="f-category">Category</label>
+          <select id="f-category" class="form-control">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-difficulty">Difficulty</label>
+          <select id="f-difficulty" class="form-control">
+            <option value="">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-format">Learning Format</label>
+          <select id="f-format" class="form-control">
+            <option value="">Any Format</option>
+            <option value="combined">Video + Written</option>
+            <option value="video">Has Video</option>
+            <option value="written">Has Written Guide</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-rating">Min Rating</label>
+          <select id="f-rating" class="form-control">
+            <option value="">Any Rating</option>
+            <option value="4">4.0+ Stars</option>
+            <option value="4.5">4.5+ Stars</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="results-meta" class="text-muted text-sm mb-2"></div>
+    <div id="concepts-grid" class="grid grid-3">
+      <div class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Loading concepts...</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNavbar } from './js/auth.js';
+    import { apiRequest, escapeHtml, showToast } from './js/api.js';
+
+    await initNavbar({ active: 'explore' });
+
+    const params = new URLSearchParams(window.location.search);
+    const catSelect = document.getElementById('f-category');
+    const queryInput = document.getElementById('f-query');
+    const diffSelect = document.getElementById('f-difficulty');
+    const fmtSelect = document.getElementById('f-format');
+    const rateSelect = document.getElementById('f-rating');
+
+    const starIcon = '<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    if (params.get('q')) queryInput.value = params.get('q');
+
+    try {
+      const { categories } = await apiRequest('/concepts/categories');
+      categories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.slug;
+        opt.textContent = c.name;
+        if (params.get('category') === c.slug) opt.selected = true;
+        catSelect.appendChild(opt);
+      });
+    } catch {}
+
+    async function loadConcepts() {
+      const qs = new URLSearchParams();
+      if (queryInput.value.trim()) qs.set('q', queryInput.value.trim());
+      if (catSelect.value) qs.set('category', catSelect.value);
+      if (diffSelect.value) qs.set('difficulty', diffSelect.value);
+      if (fmtSelect.value) qs.set('format', fmtSelect.value);
+      if (rateSelect.value) qs.set('minRating', rateSelect.value);
+
+      const grid = document.getElementById('concepts-grid');
+      const meta = document.getElementById('results-meta');
+      grid.innerHTML = '<div class="state-box"><div class="spinner" aria-hidden="true"></div><span>Searching concepts...</span></div>';
+
+      try {
+        const data = await apiRequest(`/concepts?${qs.toString()}`);
+        meta.textContent = `Showing ${data.concepts.length} of ${data.total} concepts`;
+        if (data.concepts.length === 0) {
+          grid.innerHTML = '<div class="state-box"><strong>No matching concepts found</strong><span class="text-sm">Try clearing or adjusting your filters.</span></div>';
+          return;
+        }
+        grid.innerHTML = data.concepts.map(c => `
+          <article class="card concept-card">
+            <div>
+              <div class="flex-between mb-1">
+                <span class="badge badge-neutral">${escapeHtml(c.skill_name)}</span>
+                <span class="badge badge-primary">${escapeHtml(c.difficulty)}</span>
+              </div>
+              <h3 class="mb-1"><a href="concept.html?slug=${encodeURIComponent(c.slug)}">${escapeHtml(c.title)}</a></h3>
+              <p class="text-muted text-sm mb-2">${escapeHtml(c.summary || '')}</p>
+            </div>
+            <div>
+              <div class="flex-center flex-wrap mb-2">
+                ${c.has_video ? '<span class="badge badge-accent">Video</span>' : ''}
+                ${c.has_written ? '<span class="badge badge-success">Written</span>' : ''}
+                ${c.has_quiz ? '<span class="badge badge-warning">Quiz</span>' : ''}
+              </div>
+              <div class="flex-between text-sm text-muted">
+                <span>${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? '<span class="badge badge-success">Verified</span>' : ''}</span>
+                <span class="flex-center">${starIcon} ${Number(c.average_rating).toFixed(1)} (${c.ratings_count})</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        grid.innerHTML = `<div class="state-box state-box-error">Error loading concepts: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    document.getElementById('filter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadConcepts();
+    });
+
+    document.getElementById('btn-verify-cert').addEventListener('click', async () => {
+      const code = document.getElementById('verify-code-input').value.trim();
+      if (!code) return showToast('Enter a verification code.', 'error');
+      try {
+        const res = await apiRequest(`/progress/certificates/verify/${encodeURIComponent(code)}`);
+        showToast(`Valid Certificate: ${res.certificate.recipient_name} — ${res.certificate.title}`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    loadConcepts();
+  </script>
+</body>
+</html>

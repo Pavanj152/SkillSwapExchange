@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept Workspace — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <section class="concept-header">
+    <div class="container">
+      <div class="flex-between">
+        <div>
+          <div class="flex-center flex-wrap mb-1">
+            <span id="c-category" class="badge badge-neutral">Category</span>
+            <span id="c-skill" class="badge badge-accent">Skill</span>
+            <span id="c-difficulty" class="badge badge-primary">Beginner</span>
+          </div>
+          <h1 id="c-title">Loading Concept...</h1>
+          <p id="c-summary" class="text-muted mt-1"></p>
+          <p id="c-teacher" class="text-sm text-muted mt-1"></p>
+        </div>
+        <div class="concept-header-aside">
+          <button id="btn-bookmark" class="btn btn-secondary btn-sm">Bookmark Concept</button>
+          <div class="text-sm text-muted">
+            Status: <strong id="c-status">Not Started</strong>
+          </div>
+        </div>
+      </div>
+      <div class="progress-track mt-2">
+        <div id="c-progress-bar" class="progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Mode Switcher -->
+    <div class="mode-switcher">
+      <div class="mode-buttons" role="tablist" aria-label="Learning format">
+        <button id="btn-video" class="mode-btn active" data-mode="video">Watch Video</button>
+        <button id="btn-written" class="mode-btn" data-mode="written">Read Explanation</button>
+        <button id="btn-combined" class="mode-btn" data-mode="combined">Combined View</button>
+      </div>
+      <a id="btn-take-quiz" class="btn btn-primary" href="#">Take Quiz &rarr;</a>
+    </div>
+
+    <!-- Unified Workspace -->
+    <div id="concept-workspace" class="workspace mode-video">
+      <section id="video-pane" class="pane">
+        <div class="flex-between mb-2">
+          <h3 id="v-title">Video Lesson</h3>
+          <span id="v-progress-label" class="badge badge-accent">0% watched</span>
+        </div>
+        <div id="video-wrapper" class="video-container">
+          <video id="lesson-video" controls crossorigin="anonymous">
+            <track id="video-captions" kind="subtitles" srclang="en" label="English" />
+          </video>
+        </div>
+        <p id="v-desc" class="text-muted text-sm mt-2"></p>
+      </section>
+
+      <section id="written-pane" class="pane">
+        <div class="flex-between mb-2">
+          <h3 id="w-title">Written Explanation</h3>
+          <span id="w-read-time" class="badge badge-success">5 min read</span>
+        </div>
+        <article id="explanation-content" class="markdown-body"></article>
+        <div id="code-snippets-area" class="mt-2"></div>
+        <div id="diagrams-area" class="mt-2"></div>
+        <div id="downloadable-notes" class="mt-2"></div>
+        <div class="pane-footer">
+          <button id="btn-mark-read" class="btn btn-success btn-sm">Mark Explanation as Read</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Related Concepts -->
+    <section id="related-section" class="mt-4 hidden">
+      <h3 class="mb-2">Next in This Skill Track</h3>
+      <div id="related-grid" class="grid grid-4"></div>
+    </section>
+
+    <!-- Below-the-fold Community & Actions -->
+    <section class="card mt-4">
+      <div class="tabs">
+        <button class="tab-btn active" data-ctab="comments">Comments &amp; Q&amp;A</button>
+        <button class="tab-btn" data-ctab="reviews">Reviews &amp; Ratings</button>
+        <button class="tab-btn" data-ctab="message">Message Teacher</button>
+        <button class="tab-btn" data-ctab="report">Report Content</button>
+      </div>
+
+      <!-- Comments Tab -->
+      <div id="ctab-comments">
+        <form id="form-comment" class="mb-3">
+          <div class="form-group">
+            <label for="comment-type">Type</label>
+            <select id="comment-type" class="form-control comment-select">
+              <option value="comment">General Comment</option>
+              <option value="question">Ask a Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="comment-body">Message</label>
+            <textarea id="comment-body" class="form-control" placeholder="Share a takeaway or ask a question..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Post</button>
+        </form>
+        <div id="comments-list"></div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div id="ctab-reviews" class="hidden">
+        <form id="form-review" class="mb-3">
+          <div class="form-group">
+            <label for="review-rating">Your Rating (1–5)</label>
+            <select id="review-rating" class="form-control rating-select">
+              <option value="5">5 / 5 — Excellent</option>
+              <option value="4">4 / 5 — Good</option>
+              <option value="3">3 / 5 — Average</option>
+              <option value="2">2 / 5 — Needs Work</option>
+              <option value="1">1 / 5 — Poor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="review-text">Review</label>
+            <textarea id="review-text" class="form-control" placeholder="What did you think of this concept?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
+        </form>
+        <div id="reviews-list"></div>
+      </div>
+
+      <!-- Message Teacher Tab -->
+      <div id="ctab-message" class="hidden">
+        <form id="form-message-teacher">
+          <div class="form-group">
+            <label for="msg-teacher-body">Direct Message to Teacher</label>
+            <textarea id="msg-teacher-body" class="form-control" required placeholder="Ask the teacher a direct question about this concept..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Report Tab -->
+      <div id="ctab-report" class="hidden">
+        <form id="form-report">
+          <div class="form-group">
+            <label for="report-reason">Reason for Reporting</label>
+            <textarea id="report-reason" class="form-control" required placeholder="Describe any inaccurate, broken, or inappropriate content..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger btn-sm">Submit Report</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <span>&copy; 2026 SkillSwap — Students Skill Exchange Platform</span>
+      <span>Learn Your Way. Understand Every Concept.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/conceptPlayer.js"></script>
+</body>
+</html>
