@@ -128,7 +128,7 @@
 
   <script type="module">
     import { initNavbar } from './js/auth.js';
-    import { apiRequest, escapeHtml, refreshIcons } from './js/api.js';
+    import { apiRequest, escapeHtml, refreshIcons, subscribeRealtime } from './js/api.js';
 
     await initNavbar({ active: 'home' });
 
@@ -192,7 +192,7 @@
               </div>
               <div class="flex-between text-sm text-muted">
                 <span>By ${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? '<span class="badge badge-success">✅ Verified</span>' : ''}</span>
-                <span>⭐ ${Number(c.average_rating).toFixed(1)} Rating</span>
+                <span>⭐ ${Number(c.average_rating).toFixed(1)} · <span data-views-id="${c.id}">${c.views_count || 0}</span> views</span>
               </div>
             </div>
           </article>
@@ -204,6 +204,12 @@
       document.getElementById('categories-grid').innerHTML = `<div class="state-box state-box-error">Unable to load categories: ${escapeHtml(err.message)}</div>`;
       document.getElementById('featured-concepts').innerHTML = '';
     }
+
+    subscribeRealtime('concept_view', (ev) => {
+      document.querySelectorAll(`[data-views-id="${ev.conceptId}"]`).forEach(el => {
+        el.textContent = ev.views_count;
+      });
+    });
   </script>
 </body>
 </html>

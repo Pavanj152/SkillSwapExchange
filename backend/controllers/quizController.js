@@ -1,5 +1,6 @@
 import { query, withTransaction } from '../config/db.js';
 import { gradeQuizQuestions } from '../services/graderService.js';
+import { broadcastEvent } from '../services/realtimeService.js';
 import { AppError } from '../middleware/errorMiddleware.js';
 
 export async function getQuizByConcept(req, res, next) {
@@ -151,7 +152,7 @@ export async function submitQuizAttempt(req, res, next) {
     const studentId = req.user.id;
 
     const quizRes = await query(
-      `SELECT q.*, c.skill_id, c.title AS concept_title
+      `SELECT q.*, c.skill_id, c.teacher_id, c.title AS concept_title
        FROM quizzes q
        JOIN concepts c ON c.id = q.concept_id
        WHERE q.id = $1`,
@@ -229,7 +230,7 @@ export async function submitQuizAttempt(req, res, next) {
       );
 
       // Update user daily streak
-      await client.query(
+      const streakUpdRes = await client.query(
         `UPDATE users
          SET streak_count = CASE
                WHEN last_active_date = CURRENT_DATE THEN GREATEST(streak_count, 1)
@@ -238,7 +239,8 @@ export async function submitQuizAttempt(req, res, next) {
              END,
              last_active_date = CURRENT_DATE,
              updated_at = NOW()
-         WHERE id = $1`,
+         WHERE id = $1
+         RETURNING streak_count`,
         [studentId]
       );
 
@@ -278,8 +280,15 @@ export async function submitQuizAttempt(req, res, next) {
         ]
       );
 
-      return { attempt: attemptRes.rows[0], newBadges };
+      return {
+        attempt: attemptRes.rows[0],
+        newBadges,
+        streakCount: streakUpdRes.rows[0]?.streak_count ?? 1
+      };
     });
+
+    broadcastEvent('streak_update', { userId: studentId, streak_count: result.streakCount });
+    broadcastEvent('teacher_analytics_update', { teacherId: quiz.teacher_id, conceptId: quiz.concept_id });
 
     res.status(201).json({
       message: passed ? 'Congratulations! You passed the quiz.' : 'Quiz submitted. Review the explanations and try again!',

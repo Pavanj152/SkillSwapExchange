@@ -95,7 +95,7 @@
 
   <script type="module">
     import { initNavbar } from './js/auth.js';
-    import { apiRequest, escapeHtml, showToast, refreshIcons } from './js/api.js';
+    import { apiRequest, escapeHtml, showToast, refreshIcons, subscribeRealtime } from './js/api.js';
 
     await initNavbar({ active: 'explore' });
 
@@ -156,7 +156,7 @@
               </div>
               <div class="flex-between text-sm text-muted">
                 <span>${escapeHtml(c.teacher_name)} ${c.is_verified_teacher ? '<span class="badge badge-success">✅ Verified</span>' : ''}</span>
-                <span>⭐ ${Number(c.average_rating).toFixed(1)} (${c.ratings_count})</span>
+                <span>⭐ ${Number(c.average_rating).toFixed(1)} (${c.ratings_count}) · <span data-views-id="${c.id}">${c.views_count || 0}</span> views</span>
               </div>
             </div>
           </article>
@@ -185,6 +185,12 @@
 
     refreshIcons();
     loadConcepts();
+
+    subscribeRealtime('concept_view', (ev) => {
+      document.querySelectorAll(`[data-views-id="${ev.conceptId}"]`).forEach(el => {
+        el.textContent = ev.views_count;
+      });
+    });
   </script>
 </body>
 </html>

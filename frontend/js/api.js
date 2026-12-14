@@ -85,3 +85,17 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
+
+let sharedEventSource = null;
+
+export function subscribeRealtime(eventName, handler) {
+  if (!sharedEventSource && typeof EventSource !== 'undefined') {
+    sharedEventSource = new EventSource(`${API_BASE_URL}/events/stream`, { withCredentials: true });
+  }
+  if (!sharedEventSource) return;
+  sharedEventSource.addEventListener(eventName, (e) => {
+    try {
+      handler(JSON.parse(e.data));
+    } catch {}
+  });
+}

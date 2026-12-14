@@ -1,5 +1,5 @@
 import { initNavbar, requirePageAuth } from '../auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from '../api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons, subscribeRealtime } from '../api.js';
 
 await initNavbar({ basePrefix: '../', active: 'student' });
 refreshIcons();
@@ -28,6 +28,13 @@ if (user) {
   window.addEventListener('focus', () => {
     loadDashboard();
     loadNotificationsAndMessages();
+  });
+
+  subscribeRealtime('streak_update', (ev) => {
+    if (ev.userId === user.id) {
+      document.getElementById('streak-count').textContent = ev.streak_count;
+      loadDashboard();
+    }
   });
 }
 

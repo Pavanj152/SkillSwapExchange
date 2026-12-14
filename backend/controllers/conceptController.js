@@ -1,6 +1,7 @@
 import { query } from '../config/db.js';
 import { BUCKETS } from '../config/supabase.js';
 import { uploadToBucket } from '../services/storageService.js';
+import { broadcastEvent } from '../services/realtimeService.js';
 import { AppError } from '../middleware/errorMiddleware.js';
 
 function slugify(text) {
@@ -201,7 +202,37 @@ export async function getConceptBySlug(req, res, next) {
         'UPDATE concepts SET views_count = views_count + 1 WHERE id = $1 RETURNING views_count',
         [concept.id]
       );
-      if (viewRes.rows[0]) concept.views_count = viewRes.rows[0].views_count;
+      if (viewRes.rows[0]) {
+        concept.views_count = viewRes.rows[0].views_count;
+        broadcastEvent('concept_view', {
+          conceptId: concept.id,
+          slug: concept.slug,
+          teacherId: concept.teacher_id,
+          views_count: concept.views_count
+        });
+      }
+    }
+
+    if (req.user) {
+      const streakRes = await query(
+        `UPDATE users
+         SET streak_count = CASE
+               WHEN last_active_date = CURRENT_DATE THEN GREATEST(streak_count, 1)
+               WHEN last_active_date = CURRENT_DATE - INTERVAL '1 day' THEN streak_count + 1
+               ELSE 1
+             END,
+             last_active_date = CURRENT_DATE,
+             updated_at = NOW()
+         WHERE id = $1
+         RETURNING streak_count`,
+        [req.user.id]
+      );
+      if (streakRes.rows[0]) {
+        broadcastEvent('streak_update', {
+          userId: req.user.id,
+          streak_count: streakRes.rows[0].streak_count
+        });
+      }
     }
 
     const [videoRes, writtenRes, quizRes, relatedRes] = await Promise.all([

@@ -1,5 +1,5 @@
 import { initNavbar } from './auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from './api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons, subscribeRealtime } from './api.js';
 
 const user = await initNavbar({ active: 'explore' });
 refreshIcons();
@@ -86,7 +86,7 @@ async function loadConcept() {
     document.getElementById('c-difficulty').textContent = currentConcept.difficulty;
     document.getElementById('c-title').textContent = currentConcept.title;
     document.getElementById('c-summary').textContent = currentConcept.summary || '';
-    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">✅ Verified Teacher</span>' : ''} · ⭐ ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews) · ${currentConcept.views_count || 0} views`;
+    document.getElementById('c-teacher').innerHTML = `Taught by <strong>${escapeHtml(currentConcept.teacher_name)}</strong> ${currentConcept.is_verified_teacher ? '<span class="badge badge-success">✅ Verified Teacher</span>' : ''} · ⭐ ${Number(currentConcept.average_rating).toFixed(1)} (${currentConcept.ratings_count} reviews) · <span id="c-views-count">${currentConcept.views_count || 0}</span> views`;
 
     const quizBtn = document.getElementById('btn-take-quiz');
     if (data.quiz && data.quiz.is_published) {
@@ -412,3 +412,10 @@ document.getElementById('form-report').addEventListener('submit', async (e) => {
 });
 
 loadConcept();
+
+subscribeRealtime('concept_view', (ev) => {
+  if (currentConcept && ev.conceptId === currentConcept.id) {
+    const el = document.getElementById('c-views-count');
+    if (el) el.textContent = ev.views_count;
+  }
+});

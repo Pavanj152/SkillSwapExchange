@@ -1,5 +1,5 @@
 import { initNavbar, requirePageAuth } from '../auth.js';
-import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons } from '../api.js';
+import { apiRequest, showToast, escapeHtml, setLoading, refreshIcons, subscribeRealtime } from '../api.js';
 
 await initNavbar({ basePrefix: '../', active: 'teacher' });
 refreshIcons();
@@ -64,6 +64,13 @@ if (user) {
       if (!document.hidden) loadTeacherAnalytics();
     }, 10000);
     window.addEventListener('focus', loadTeacherAnalytics);
+
+    subscribeRealtime('concept_view', (ev) => {
+      if (ev.teacherId === user.id || user.role === 'admin') loadTeacherAnalytics();
+    });
+    subscribeRealtime('teacher_analytics_update', (ev) => {
+      if (ev.teacherId === user.id || user.role === 'admin') loadTeacherAnalytics();
+    });
   } else {
     badge.className = 'badge badge-warning';
     badge.textContent = 'Verification Pending / Required';

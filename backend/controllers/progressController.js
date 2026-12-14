@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { query } from '../config/db.js';
 import { generateCourseCertificatePdf } from '../services/certPdfService.js';
+import { broadcastEvent } from '../services/realtimeService.js';
 import { AppError } from '../middleware/errorMiddleware.js';
 
 export async function syncConceptProgress(req, res, next) {
@@ -15,7 +16,7 @@ export async function syncConceptProgress(req, res, next) {
       written_completed
     } = req.body;
 
-    const conceptRes = await query('SELECT id, skill_id FROM concepts WHERE id = $1', [conceptId]);
+    const conceptRes = await query('SELECT id, skill_id, teacher_id FROM concepts WHERE id = $1', [conceptId]);
     const concept = conceptRes.rows[0];
     if (!concept) throw new AppError('Concept not found.', 404);
 
@@ -71,9 +72,13 @@ export async function syncConceptProgress(req, res, next) {
       [req.user.id]
     );
 
+    const newStreak = streakRes.rows[0]?.streak_count ?? 1;
+    broadcastEvent('streak_update', { userId: req.user.id, streak_count: newStreak });
+    broadcastEvent('teacher_analytics_update', { teacherId: concept.teacher_id, conceptId });
+
     res.json({
       progress: rows[0],
-      streak_count: streakRes.rows[0]?.streak_count ?? 1
+      streak_count: newStreak
     });
   } catch (err) {
     next(err);
